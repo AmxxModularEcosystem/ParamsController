@@ -7,7 +7,7 @@ DefaultObjects_PH_Player_Register() {
     PlayerGroup = PCPH_RegisterGroup(DEFAULT_PH_PLAYER_GROUP_PREFIX);
 
     PCPH_Group_RegisterKey(PlayerGroup, DEFAULT_PH_PLAYER_AUTHID_KEY);
-    PCPH_Group_RegisterKey(PlayerGroup, DEFAULT_PH_PLAYER_NAME_KEY);
+    PCPH_Group_RegKey(PlayerGroup, DEFAULT_PH_PLAYER_NAME_KEY, "@DefaultObjects_PH_Player_Callback_Name");
     PCPH_Group_RegisterKey(PlayerGroup, DEFAULT_PH_PLAYER_IP_KEY);
     PCPH_Group_RegisterKey(PlayerGroup, DEFAULT_PH_PLAYER_USERID_KEY);
 
@@ -48,6 +48,19 @@ DefaultObjects_PH_Player_OnClientAuth(const playerIndex, const authId[]) {
 
     get_user_ip(playerIndex, value, charsmax(value));
     PCPH_SetForInt(PlayerGroup, DEFAULT_PH_PLAYER_IP_KEY, playerIndex, value);
+}
+
+@DefaultObjects_PH_Player_Callback_Name(const key[], const contextKey[]) {
+    new playerIndex = str_to_num(contextKey);
+
+    new value[PH_VALUE_MAX_LEN];
+    if (is_user_connected(playerIndex)) {
+        get_user_name(playerIndex, value, charsmax(value));
+    } else {
+        value[0] = EOS;
+    }
+
+    PCPH_Cb_Set(value);
 }
 
 @DefaultObjects_PH_Player_Callback_Health(const key[], const contextKey[]) {
