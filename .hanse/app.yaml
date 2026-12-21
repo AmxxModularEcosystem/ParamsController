@@ -1,0 +1,7 @@
+name: pc
+kind: app
+contract: AGENTS.md
+build:
+  packages:
+    npm:
+      - amxx-builder@~1.8.0
